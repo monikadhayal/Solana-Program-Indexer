@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Transaction{
+  id  String  @id   @default(cuid())
+  signature   String
+  slot BigInt
+  blocktime DateTime?
+  programId String
+  instructionName String 
+  instructionData Json     //This will store the deeplt decoded JSON object
+  signer String            //first signer of the tx
+  raw Json?                //Optional: raw data for debugging
+  indexedAt DateTime @default(now())
+
+  //create indexes to make API super fast
+  @@index([instructionName])
+  @@index([signer])
+  @@index([programId])
+}

@@ -1,0 +1,32 @@
+# Solana Program Indexer Tasks
+
+- `[/]` **Phase 1: Project Setup & Database (PostgreSQL)**
+  - `[x]` Initialize Node.js & TypeScript project
+  - `[/]` Setup Winston logger and environment variables
+  - `[/]` Create `docker-compose.yml` for local PostgreSQL
+  - `[/]` Initialize Prisma and configure connection
+- `[ ]` **Phase 2: IDL Loader**
+  - `[ ]` Build function to load local JSON IDL
+  - `[ ]` Build function to fetch on-chain IDL via Anchor
+- `[ ]` **Phase 3: Transaction Fetcher**
+  - `[ ]` Connect to Helius RPC
+  - `[ ]` Implement signature pagination fetching
+  - `[ ]` Implement raw transaction fetching
+- `[ ]` **Phase 4: Instruction Decoder**
+  - `[ ]` Setup `@coral-xyz/anchor` `BorshInstructionCoder`
+  - `[ ]` Write decoding logic with error handling
+- `[ ]` **Phase 5: Indexer Orchestration & Database Integration**
+  - `[ ]` Define Prisma Schema for Transactions
+  - `[ ]` Run DB Migrations
+  - `[ ]` Wire fetcher, decoder, and DB together in a continuous loop
+- `[ ]` **Phase 6: REST API**
+  - `[ ]` Setup Express.js server
+  - `[ ]` Endpoint: `GET /transaction/:signature`
+  - `[ ]` Endpoint: `GET /transactions` with filtering/pagination
+- `[ ]` **Phase 7: Docker Compose (Full Stack)**
+  - `[ ]` Write Node.js `Dockerfile`
+  - `[ ]` Update `docker-compose.yml` to run app + db simultaneously
+- `[ ]` **Phase 8: Polish & Documentation**
+  - `[ ]` Add input validation (Zod)
+  - `[ ]` Write comprehensive README with examples
+  - `[ ]` Prepare Twitter thread for bounty submission
